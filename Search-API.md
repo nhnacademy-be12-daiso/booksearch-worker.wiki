@@ -1,8 +1,6 @@
 
 ---
 
-## `Search-API.md`
-
 # Search API
 
 검색 API는 “일반 검색”과 “AI 검색”을 제공합니다.
