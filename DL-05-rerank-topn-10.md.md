@@ -31,4 +31,3 @@ AI 검색에서 리랭킹 단계가 오래 걸렸다.
 ## 관련 코드/설정(증빙)
 - AI 검색에서 rerank 호출 지점: `search/service/SearchService.java`
 - 리랭킹 클라이언트: `search/component/ai/RerankingClient.java`
-- (상수/limit이 분리돼 있으면) limit 설정 위치도 함께 링크 추천
