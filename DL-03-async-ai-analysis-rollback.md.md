@@ -36,4 +36,4 @@ AI 검색에서 Gemini 호출은 시간이 오래 걸리고(요청/응답이 길
 ## 관련 코드/설정(증빙)
 - AI 분석/추천 이유 생성 클라이언트: `search/component/ai/LlmAnalysisClient.java`
 - AI 검색 흐름: `search/service/SearchService.java`
-- (구현 흔적이 별도 브랜치/PR에 있다면) 해당 PR 링크를 위키에 첨부 추천
+
