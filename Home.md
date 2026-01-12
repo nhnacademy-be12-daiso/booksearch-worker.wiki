@@ -40,5 +40,5 @@
 ---
 
 ## 관련 링크
-- [Project Repo](https://github.com/nhnacademy-be12-daiso)
-- [Worker/Search Repo](https://github.com/nhnacademy-be12-daiso/booksearch-worker)
+- [Project Repo](https://github.com/nhnacademy-be12-daiso): 'daiso-book' 프로젝트 전체 저장소
+- [Worker/Search Repo](https://github.com/nhnacademy-be12-daiso/booksearch-worker): 검색 도메인 서비스 저장소
