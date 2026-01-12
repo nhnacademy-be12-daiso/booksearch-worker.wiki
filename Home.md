@@ -1,6 +1,6 @@
 # Search Service
 
-이 위키는 `daiso-book` 프로젝트에서 **검색 도메인(Search)**을 담당하며,
+이 위키는 `daiso-book` 프로젝트에서 **검색 도메인(Search)을** 담당하며,
 검색 품질과 응답 속도, 그리고 외부 의존성(Embedding / Rerank / LLM)의 실패를 어떻게 다뤘는지
 **고민 과정(Decision)과 결과(적용 내용)**를 기록한 문서입니다.
 
@@ -18,7 +18,7 @@
 
 ## 목차 
 1. [Architecture & Search Pipeline](https://github.com/nhnacademy-be12-daiso/booksearch-worker/wiki/Architecture-Search-Pipeline): 시스템 아키텍처 및 검색 파이프라인 흐름
-2. [Design Logs](https://github.com/nhnacademy-be12-daiso/booksearch-worker/wiki/Decision-Log): 주요 설계 결정 및 배경
+2. [Decision-Log](https://github.com/nhnacademy-be12-daiso/booksearch-worker/wiki/Decision-Log): 주요 설계 결정 및 배경
     - [DL-01. 검색 파이프라인 개선: 리랭킹 도입 및 일반/AI 검색 분리](https://github.com/nhnacademy-be12-daiso/booksearch-worker/wiki/DL-01-remove-rerank-from-basic-search)
     - [DL-02. 캐시 전략 재정의: 일반 검색 제외, AI 검색만 의미 기반 캐싱](https://github.com/nhnacademy-be12-daiso/booksearch-worker/wiki/DL-02-cache-strategy-only-ai)
     - [DL-03. RabbitMQ 기반 Worker 도입: 도서 변경 이벤트 비동기 처리](https://github.com/nhnacademy-be12-daiso/booksearch-worker/wiki/DL-03-async-ai-analysis-rollback)
