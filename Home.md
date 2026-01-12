@@ -24,8 +24,13 @@
 
 ---
 
-## Where to start
-1. [Quickstart](Quickstart) 로 로컬 실행 / 최소 동작 확인
-2. [Architecture](Architecture) 로 전체 흐름 이해
-3. [Search API](Search-API) / [Worker](Worker) 로 상세 동작 확인
-4. [Testing Strategy](Testing-Strategy) 로 테스트 구성 확인
+## Documentation
+1. [Tech Stack](Tech-Stack.md): 사용된 기술 스택 및 라이브러리
+2. [Architecture & Search Pipeline](Architecture-Search-Pipeline.md): 시스템 아키텍처 및 검색 파이프라인 흐름
+3. [Design Logs](Decision-Log.md): 주요 설계 결정 및 배경
+    - [DL-01. 검색 파이프라인 개선: 리랭킹 도입 및 일반/AI 검색 분리](DL-01-search-pipeline-improvement.md)
+    - [DL-02. 캐시 전략 재정의: 일반 검색 제외, AI 검색만 의미 기반 캐싱](DL-02-cache-strategy-only-ai.md)
+    - [DL-03. RabbitMQ 기반 Worker 도입: 도서 변경 이벤트 비동기 처리](DL-03-rabbitmq-worker-introduction.md)
+    - [DL-04. 외부 API 실패 시 검색 결과 공백 방지: 단계별 Fallback](DL-04-fallback-when-external-api-fails.md)
+    - [DL-05. 리랭킹 입력 Top-N 제한(50 → 10)](DL-05-rerank-topn-10.md)
+    - [DL-06. Gemini 호출 축소(Top 5 + 200자 제한)로 429/timeout 완화](DL-06-gemini-top5-limit.md)
