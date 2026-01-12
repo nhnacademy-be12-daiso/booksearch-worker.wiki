@@ -69,7 +69,7 @@ flowchart TD
   ESU --> OK[ACK]
   ESD --> OK
 
-  ESU -->|fail| RETRY[Retry (max 3)]
+  RETRY[Retry - max 3]
   ESD -->|fail| RETRY
   RETRY -->|exceeded| DLQ[DLQ]
 ```
