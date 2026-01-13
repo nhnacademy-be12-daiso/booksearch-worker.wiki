@@ -60,18 +60,33 @@ sequenceDiagram
 ## 3) Worker Flow (RabbitMQ -> ES 반영)
 
 ```mermaid
-flowchart TD
-  MQ[RabbitMQ] --> W[Worker Consumer]
-  W -->|Upsert| OL[Ollama Embedding]
-  OL --> ESU[Elasticsearch Upsert]
-  W -->|Delete| ESD[Elasticsearch Delete]
+flowchart TB
+  RMQ[RabbitMQ]
 
-  ESU --> OK[ACK]
-  ESD --> OK
+  subgraph LANES[ ]
+    direction TB
 
-  RETRY[Retry - max 3]
-  ESD -->|fail| RETRY
-  RETRY -->|exceeded| DLQ[DLQ]
+    subgraph UP[Upsert]
+      direction LR
+      UQ[Upsert Q] -->|consume| WU[Worker] --> EMB[Embed Ollama] --> ESU[ES Upsert] -->|ok| UACK[ACK]
+      EMB -->|fail| URQ[Upsert Retry Q max3]
+      ESU -->|fail| URQ
+      URQ -->|requeue| UQ
+      URQ -->|exceeded| UDLQ[Upsert DLQ]
+    end
+
+    subgraph DEL[Delete]
+      direction LR
+      DQ[Delete Q] -->|consume| WD[Worker] --> ESD[ES Delete] -->|ok| DACK[ACK]
+      ESD -->|fail| DRQ[Delete Retry Q max3]
+      DRQ -->|requeue| DQ
+      DRQ -->|exceeded| DDLQ[Delete DLQ]
+    end
+  end
+
+  RMQ --> UQ
+  RMQ --> DQ
+
 ```
 - RabbitMQ로부터 도서 등록/수정/삭제 메시지를 수신
 - 등록/수정 시 Ollama로 임베딩 생성 후 Elasticsearch에 Upsert
